@@ -1,5 +1,5 @@
 NAME = my_mastermind
-SRC = my_mastermind.c
+SRC = extra.c front.c game.c main.c
 OBJ = $(SRC:.c=.o)
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror -g3
