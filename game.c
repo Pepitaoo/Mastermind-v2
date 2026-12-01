@@ -61,10 +61,12 @@ int *compare_code(int *try_number, int *secret_code)
     return array;
 }
 
-int* code_recover(int *secret_code)
+
+int* code_recover(int *secret_code, int* ctrl_d)
 {
     int *try_number = malloc(sizeof(int) * 4);
     int third_compare = 0;
+    *ctrl_d = 0;
     int fourth_compare = 0;
     int error = 0;
     char buffer[6];
@@ -73,8 +75,11 @@ int* code_recover(int *secret_code)
     int reade = read(0, buffer, 5);
 
     // Set up Ctrl+D to reset
-    if (reade <= 0)
+    if (reade <= 0) {
+        *ctrl_d = 1;
+        free(try_number);
         return NULL;
+    }
 
     // fill try_number
     while (third_compare <= 3) {
@@ -120,3 +125,4 @@ int* code_recover(int *secret_code)
 
     return result;
 }
+
