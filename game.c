@@ -70,13 +70,37 @@ int* code_recover(int *secret_code, int* ctrl_d)
     int fourth_compare = 0;
     int error = 0;
     char buffer[6];
+    char c;
+    int reade;
+    int count = 0;
 
-    // take into account what the player writes
-    int reade = read(0, buffer, 5);
+    while (1) {
+        reade = read(0, &c, 1);
 
-    // Set up Ctrl+D to reset
-    if (reade <= 0) {
-        *ctrl_d = 1;
+        // Ctrl+D
+        if (reade == 0) {
+            *ctrl_d = 1;
+            free(try_number);
+            return NULL;
+        }
+        // Erreur de lecture
+        if (reade == -1) {
+            free(try_number);
+            return NULL;
+        }
+        // Fin de ligne
+        if (c == '\n') {
+            break;
+        }
+        // On garde les caractères jusqu'à la limite du buffer
+        if (count < 5) {
+            buffer[count] = c;
+        }
+        count++;
+    }
+
+    if (count != 4) {
+        printf("Objection! You must enter exactly 4 digits\n");
         free(try_number);
         return NULL;
     }
@@ -85,7 +109,7 @@ int* code_recover(int *secret_code, int* ctrl_d)
     while (third_compare <= 3) {
         if ((buffer[third_compare] < '0' ||
             buffer[third_compare] > '8') && error == 0) {
-            printf("Objection! this code isn’t a 4 digits code, between 0 and 8\n");
+            printf("Objection! this code isn’t between 0 and 8\n");
             error = 1;
             break;
         }
