@@ -70,7 +70,7 @@ int main(int argc, char **argv)
                     index2++;
                 }
                 if(valid_code(secret_code) == 0) {
-                    printf("nahaann, try again");
+                    printf("nahaann, try again\n");
                     return 0;
                 }
             }

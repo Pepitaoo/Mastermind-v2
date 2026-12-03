@@ -12,6 +12,4 @@ int* code_recover(int* secret_code, int* crtl_d);
 
 int valid_code(int* your_code);
 
-int main(int argc, char**argv);
-
 #endif

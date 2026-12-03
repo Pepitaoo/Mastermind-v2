@@ -43,7 +43,7 @@ void show_function(int* secret_code, int try) {             //front.c
 
 void show_function(int *secret_code, int try)
 {
-    char *victory = "Oh no my treasure chest, you found the secret code !!";
+    char *victory = "Oh no my treasure chest, you found the secret code !!\n";
     int round_account = 0;
     int ctrl_d = 0;
 
