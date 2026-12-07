@@ -1,8 +1,8 @@
 //creer un code secret random
 #include <stdlib.h>
 
-int* random_code(void) {
-    int* code = malloc(sizeof(int) * 4);
+int* random_code(int* code) {
+    code = malloc(sizeof(int) * 4);
     if (code == NULL)
         return NULL;
 
