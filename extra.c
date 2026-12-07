@@ -1,33 +1,29 @@
 //creer un code secret random
 #include <stdlib.h>
 
-int* random_code() {            //extra.c
-    //create a random secret code 
-    int index_number = 0;
-    int* array = malloc(sizeof(int) * 4);
-    int* used = malloc(sizeof(int) * 4);
+int* random_code(void) {
+    int* code = malloc(sizeof(int) * 4);
+    if (code == NULL)
+        return NULL;
+
     int index = 0;
+    while (index < 4) {
+        int digit = rand() % 10;      // chiffres 0 à 9
+        int duplicate = 0;
+        int index2 = 0;
 
-    while (index_number <= 3) {
-         
-        int wait = rand() % 9;
-
-        while (index <= 3) {
-        //I'm checking to make sure the code is valid
-            if (index_number == 0 || index >= 0){
-                array[index_number] = wait;
-                used[index] = wait;
-            }
-            
-            else if(array[index_number] == used[index]) {
-                index-- ;
+        while (index2 < index) {
+            if (code[index2] == digit) {
+                duplicate = 1;
                 break;
             }
-
-            index++;
+            index2++;
         }
-        index = 0;
-        index_number++;
+
+        if (duplicate == 0) {
+            code[index] = digit;
+            index++;                      // on n'avance que si le chiffre est valide
+        }
     }
-    return array;
+    return code;
 }
