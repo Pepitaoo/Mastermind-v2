@@ -8,7 +8,7 @@ int* random_code(int* code) {
 
     int index = 0;
     while (index < 4) {
-        int digit = rand() % 10;      // chiffres 0 à 9
+        int digit = rand() % 9;      // chiffres 0 à 8
         int duplicate = 0;
         int index2 = 0;
 
@@ -27,3 +27,4 @@ int* random_code(int* code) {
     }
     return code;
 }
+//
